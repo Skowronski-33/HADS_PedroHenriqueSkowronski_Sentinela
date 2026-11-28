@@ -32,6 +32,7 @@ class EquipeController extends Controller
             'busca' => $busca,
             'status' => $status,
             'statusOpcoes' => self::STATUS_OPCOES,
+            'funcoesComContagem' => FuncaoEquipe::withCount('membros')->orderBy('nome')->get(),
         ]);
     }
 

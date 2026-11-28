@@ -11,7 +11,13 @@
 @endphp
 
 @section('content')
-    <x-page-header title="Equipes" icon="bi-people-fill" action-route="equipes.create" action-text="Nova Equipe" />
+    <x-page-header title="Equipes" icon="bi-people-fill" action-route="equipes.create" action-text="Nova Equipe">
+        <x-slot:actions>
+            <button type="button" class="btn btn-outline-secondary btn-pill" data-bs-toggle="modal" data-bs-target="#modalGerenciarFuncoes">
+                <i class="bi bi-person-badge"></i> Gerenciar Funções
+            </button>
+        </x-slot:actions>
+    </x-page-header>
 
     <x-filter-bar
         route-name="equipes.index"
@@ -115,4 +121,66 @@
     <div class="mt-3">
         {{ $equipes->links() }}
     </div>
+
+    <div class="modal fade" id="modalGerenciarFuncoes" tabindex="-1" aria-labelledby="modalGerenciarFuncoesLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalGerenciarFuncoesLabel"><i class="bi bi-person-badge"></i> Gerenciar Funções de Equipe</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" action="{{ route('funcoes-equipe.store') }}" class="d-flex gap-2 mb-3">
+                        @csrf
+                        <input type="text" name="nome" placeholder="Nome da nova função" autofocus
+                               class="form-control @error('nome', 'nova_funcao') is-invalid @enderror">
+                        <button type="submit" class="btn btn-primary text-nowrap"><i class="bi bi-plus-lg"></i> Adicionar</button>
+                        @error('nome', 'nova_funcao')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </form>
+
+                    <div class="manage-list">
+                        @forelse ($funcoesComContagem as $funcao)
+                            <div class="manage-list-item">
+                                <form method="POST" action="{{ route('funcoes-equipe.update', $funcao) }}" class="manage-list-form">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="text" name="nome" value="{{ $funcao->nome }}" class="form-control form-control-sm" required>
+                                    <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap" title="Salvar novo nome">
+                                        <i class="bi bi-check-lg"></i>
+                                    </button>
+                                </form>
+                                <span class="badge {{ $funcao->membros_count > 0 ? 'bg-info' : 'bg-secondary' }}"
+                                      title="Membros com esta função atribuída atualmente">
+                                    {{ $funcao->membros_count }}
+                                </span>
+                                <form method="POST" action="{{ route('funcoes-equipe.destroy', $funcao) }}"
+                                      data-confirm="{{ $funcao->membros_count > 0
+                                            ? "Excluir a função '{$funcao->nome}'? {$funcao->membros_count} membro(s) que a usam ficarão sem função definida."
+                                            : "Excluir a função '{$funcao->nome}'?" }}">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        @empty
+                            <p class="text-muted text-center py-3 mb-0">Nenhuma função cadastrada.</p>
+                        @endforelse
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if ($errors->nova_funcao->any() || $errors->funcao->any() || session('reabrir_modal_funcoes'))
+        <script>
+            new bootstrap.Modal(document.getElementById('modalGerenciarFuncoes')).show();
+        </script>
+    @endif
 @endsection

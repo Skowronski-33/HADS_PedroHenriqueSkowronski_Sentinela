@@ -8,6 +8,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonativoController;
 use App\Http\Controllers\EquipamentoController;
 use App\Http\Controllers\EquipeController;
+use App\Http\Controllers\FuncaoEquipeController;
 use App\Http\Controllers\OcorrenciaController;
 use App\Http\Controllers\PessoaAbrigadaController;
 use App\Http\Controllers\PrioridadeController;
@@ -117,6 +118,13 @@ Route::middleware('auth')->group(function () {
             ->name('equipes.status');
         Route::patch('equipes/{equipe}/toggle-ativo', [EquipeController::class, 'toggleAtivo'])
             ->name('equipes.toggle-ativo');
+
+        Route::post('funcoes-equipe', [FuncaoEquipeController::class, 'store'])
+            ->name('funcoes-equipe.store');
+        Route::patch('funcoes-equipe/{funcao}', [FuncaoEquipeController::class, 'update'])
+            ->name('funcoes-equipe.update');
+        Route::delete('funcoes-equipe/{funcao}', [FuncaoEquipeController::class, 'destroy'])
+            ->name('funcoes-equipe.destroy');
     });
 
     // Ocorrências e atendimentos - Atendente de Ocorrências, Gerente Operacional e Admin

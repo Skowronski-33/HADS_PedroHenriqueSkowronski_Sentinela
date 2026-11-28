@@ -320,7 +320,10 @@ a[data-href] {
 .membros-wrapper {
     border: 1px solid #e5e9ef;
     border-radius: .75rem;
-    overflow: hidden;
+    /* Sem overflow:hidden de propósito: cortaria a lista de sugestões do
+       combobox de função, que é posicionada de forma absoluta por cima das
+       linhas seguintes. Não há nada visualmente "vazando" aqui pra cortar
+       — cada .membro-row já tira a própria borda inferior na última linha. */
 }
 
 .membro-row {

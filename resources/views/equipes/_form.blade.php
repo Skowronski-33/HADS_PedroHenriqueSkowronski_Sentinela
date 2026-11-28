@@ -33,10 +33,11 @@
         'nome' => $v->nome,
         'telefone' => $v->telefone,
         // Outras equipes de que esse voluntário já faz parte (excluindo a atual, se for edição)
-        // — usado para avisar antes de adicionar alguém que já está em outro time.
+        // — usado para avisar antes de adicionar alguém que já está em outro time, e pra
+        // permitir ocultar quem está "Em Serviço" (ou seja, vinculado a uma ocorrência agora).
         'outrasEquipes' => $v->equipes
             ->when($isEdit, fn ($c) => $c->reject(fn ($e) => $e->id === $equipe->id))
-            ->pluck('nome')
+            ->map(fn ($e) => ['nome' => $e->nome, 'status' => $e->status])
             ->values(),
     ])->values();
 
@@ -107,9 +108,15 @@
                 @if ($voluntarios->isEmpty())
                     <p class="text-muted small mb-0">Nenhum voluntário ativo disponível para compor a equipe.</p>
                 @else
-                    <div class="input-group mb-3">
+                    <div class="input-group mb-2">
                         <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
                         <input type="text" id="buscaVoluntarioModal" class="form-control" placeholder="Buscar voluntário por nome...">
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" id="ocultarEmOcorrenciaModal" class="form-check-input">
+                        <label for="ocultarEmOcorrenciaModal" class="form-check-label small">
+                            Ocultar voluntários já vinculados a uma ocorrência (equipe "Em Serviço")
+                        </label>
                     </div>
                     <ul class="list-group" id="listaVoluntariosModal"></ul>
                 @endif
@@ -131,6 +138,7 @@
         const vazioEl = document.getElementById('membrosVazio');
         const listaModalEl = document.getElementById('listaVoluntariosModal');
         const buscaModalEl = document.getElementById('buscaVoluntarioModal');
+        const ocultarEmOcorrenciaEl = document.getElementById('ocultarEmOcorrenciaModal');
 
         const membrosIds = new Set();
 
@@ -272,11 +280,19 @@
             if (checkbox) checkbox.checked = false;
         }
 
+        function emOcorrencia(v) {
+            return v.outrasEquipes.some((e) => e.status === 'Em Serviço');
+        }
+
         function renderListaModal(filtro) {
             if (!listaModalEl) return;
 
             const termo = filtro.trim().toLowerCase();
-            const filtrados = voluntariosDisponiveis.filter((v) => v.nome.toLowerCase().includes(termo));
+            const ocultarEmOcorrencia = ocultarEmOcorrenciaEl?.checked ?? false;
+
+            const filtrados = voluntariosDisponiveis
+                .filter((v) => v.nome.toLowerCase().includes(termo))
+                .filter((v) => !ocultarEmOcorrencia || !emOcorrencia(v));
 
             listaModalEl.innerHTML = '';
 
@@ -286,6 +302,10 @@
             }
 
             filtrados.forEach((v) => {
+                const nomesEquipes = v.outrasEquipes
+                    .map((e) => e.status === 'Em Serviço' ? `${e.nome} (em serviço)` : e.nome)
+                    .join(', ');
+
                 const li = document.createElement('li');
                 li.className = 'list-group-item d-flex align-items-center gap-2';
                 li.innerHTML = `
@@ -293,14 +313,15 @@
                     <label for="chk_voluntario_${v.id}" class="flex-grow-1 mb-0" style="cursor: pointer;">
                         ${escapeHtml(v.nome)}
                         ${v.telefone ? `<span class="text-muted small ms-1">${escapeHtml(v.telefone)}</span>` : ''}
-                        ${v.outrasEquipes.length ? `<br><span class="text-warning small"><i class="bi bi-exclamation-triangle"></i> Já é membro de: ${escapeHtml(v.outrasEquipes.join(', '))}</span>` : ''}
+                        ${v.outrasEquipes.length ? `<br><span class="text-warning small"><i class="bi bi-exclamation-triangle"></i> Já é membro de: ${escapeHtml(nomesEquipes)}</span>` : ''}
                     </label>
                 `;
                 li.querySelector('input').addEventListener('change', (e) => {
                     if (e.target.checked) {
                         if (v.outrasEquipes.length) {
                             const plural = v.outrasEquipes.length > 1;
-                            const pergunta = `${v.nome} já faz parte d${plural ? 'as equipes' : 'a equipe'} ${v.outrasEquipes.join(', ')}. Deseja adicionar mesmo assim?`;
+                            const nomes = v.outrasEquipes.map((eq) => eq.nome).join(', ');
+                            const pergunta = `${v.nome} já faz parte d${plural ? 'as equipes' : 'a equipe'} ${nomes}. Deseja adicionar mesmo assim?`;
 
                             if (!window.confirm(pergunta)) {
                                 e.target.checked = false;
@@ -324,6 +345,7 @@
 
         if (buscaModalEl) {
             buscaModalEl.addEventListener('input', () => renderListaModal(buscaModalEl.value));
+            ocultarEmOcorrenciaEl?.addEventListener('change', () => renderListaModal(buscaModalEl.value));
             renderListaModal('');
         }
     })();
