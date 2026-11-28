@@ -77,7 +77,7 @@
                             <div class="d-flex align-items-center flex-wrap gap-2">
                                 <span class="tag-chip-subtle">{{ $viatura->placa }}</span>
                                 @if ($viatura->modelo)
-                                    <span class="row-item"><i class="bi bi-truck"></i> {{ $viatura->modelo }}</span>
+                                    <span class="row-item"> {{ $viatura->modelo }}</span>
                                 @endif
                             </div>
                         </div>

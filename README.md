@@ -6,13 +6,13 @@ O Sentinela centraliza o registro e acompanhamento de ocorrências emergenciais 
 
 ## Funcionalidades
 
-- **Ocorrências** — registro, triagem/classificação por prioridade, despacho de atendimentos (equipe, viatura e equipamentos), acompanhamento de status e encerramento.
-- **Abrigos** — cadastro de abrigos, controle de ocupação, entrada/saída/transferência de pessoas abrigadas (com tratamento de grupos familiares) e gestão de estoque de donativos (entrada, saída e transferência entre abrigos).
-- **Recursos operacionais** — cadastro e controle de status de viaturas, equipamentos e equipes (com função de cada membro), além de uma tela de consulta consolidada de recursos disponíveis.
-- **Voluntários** — cadastro e disponibilidade, com organização em equipes.
-- **Usuários e perfis de acesso** — gestão de contas com perfis distintos (ver abaixo).
-- **Atividades** — trilha de auditoria das principais ações do sistema (triagem, despacho, mudanças de status etc.), visível para administradores.
-- **Backup periódico** — rotina agendada de backup do banco de dados.
+- **Ocorrências** - registro, triagem/classificação por prioridade, despacho de atendimentos (equipe, viatura e equipamentos), acompanhamento de status e encerramento.
+- **Abrigos** - cadastro de abrigos, controle de ocupação, entrada/saída/transferência de pessoas abrigadas (com tratamento de grupos familiares) e gestão de estoque de donativos (entrada, saída e transferência entre abrigos).
+- **Recursos operacionais** - cadastro e controle de status de viaturas, equipamentos e equipes (com função de cada membro), além de uma tela de consulta consolidada de recursos disponíveis.
+- **Voluntários** - cadastro e disponibilidade, com organização em equipes.
+- **Usuários e perfis de acesso** - gestão de contas com perfis distintos (ver abaixo).
+- **Atividades** - trilha de auditoria das principais ações do sistema (triagem, despacho, mudanças de status etc.), visível para administradores.
+- **Backup periódico** - rotina agendada de backup do banco de dados.
 
 ### Perfis de acesso
 
@@ -26,14 +26,14 @@ O Sentinela centraliza o registro e acompanhamento de ocorrências emergenciais 
 ## Tecnologias
 
 - [Laravel 12](https://laravel.com/) (PHP 8.2+)
-- Blade + Bootstrap 5 (sem build de frontend — os assets do Bootstrap já estão versionados em `public/vendor`)
+- Blade + Bootstrap 5 (sem build de frontend - os assets do Bootstrap já estão versionados em `public/vendor`)
 - PostgreSQL 17
 - [Spatie Laravel Permission](https://spatie.be/docs/laravel-permission) para perfis de acesso
 
 ## Pré-requisitos
 
 - PHP >= 8.2 com Composer
-- PostgreSQL (o sistema usa recursos específicos do Postgres, como `ILIKE` nas buscas — **não funciona com SQLite** em uso normal; SQLite é usado apenas pela suíte de testes automatizados, em memória)
+- PostgreSQL (o sistema usa recursos específicos do Postgres, como `ILIKE` nas buscas - **não funciona com SQLite** em uso normal; SQLite é usado apenas pela suíte de testes automatizados, em memória)
 
 ## Instalação
 
@@ -74,7 +74,7 @@ php artisan serve
 
 A aplicação estará disponível em `http://localhost:8000`.
 
-> Não é necessário rodar `npm install`/`npm run build` — o Bootstrap e os ícones já estão versionados em `public/vendor` e são referenciados diretamente pelas views.
+> Não é necessário rodar `npm install`/`npm run build` - o Bootstrap e os ícones já estão versionados em `public/vendor` e são referenciados diretamente pelas views.
 
 ### Credenciais iniciais
 
@@ -101,4 +101,4 @@ O comando `backup:database` gera um dump da base via `pg_dump` e remove backups 
 php artisan backup:database --manter=10
 ```
 
-Esse comando já está agendado para rodar diariamente às 02:00 em `routes/console.php`. Para que o agendamento seja executado de fato, é preciso configurar um disparo externo do scheduler do Laravel a cada minuto — um cron job no Linux (`* * * * * php artisan schedule:run`) ou o Agendador de Tarefas no Windows — já que o Laravel não se auto-agenda sozinho.
+Esse comando já está agendado para rodar diariamente às 02:00 em `routes/console.php`. Para que o agendamento seja executado de fato, é preciso configurar um disparo externo do scheduler do Laravel a cada minuto - um cron job no Linux (`* * * * * php artisan schedule:run`) ou o Agendador de Tarefas no Windows - já que o Laravel não se auto-agenda sozinho.
