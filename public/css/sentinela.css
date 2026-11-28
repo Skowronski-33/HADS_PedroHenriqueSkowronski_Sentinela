@@ -614,10 +614,12 @@ body {
 
 /* Menu de contexto "⋮": fica acima de um eventual .stretched-link do card
    (ex: botão de ação primária no rodapé do card de Abrigo), senão o clique
-   no menu seria "roubado" pelo link esticado. */
+   no menu seria "roubado" pelo link esticado. Precisa de z-index MAIOR que o
+   do .equip-card-foot (select de status) — como os dois têm position:relative,
+   em caso de empate quem vem depois no DOM (o rodapé) cobriria o menu aberto. */
 .equip-card .dropdown {
     position: relative;
-    z-index: 2;
+    z-index: 3;
 }
 
 .equip-card-menu-btn {
@@ -685,7 +687,9 @@ a.row-item:hover {
     padding-top: .75rem;
     border-top: 1px solid #f1f3f6;
     /* Mesmo motivo do menu "⋮": fica acima de um eventual .stretched-link do card
-       (ex: select de status da Equipe), senão o clique seria "roubado" pelo link. */
+       (ex: select de status da Equipe), senão o clique seria "roubado" pelo link.
+       z-index menor que o do .equip-card .dropdown de propósito, pra esse menu
+       continuar abrindo por cima do select de status (ex: Equipamento, Viatura). */
     position: relative;
     z-index: 2;
 }
