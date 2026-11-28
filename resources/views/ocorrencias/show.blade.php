@@ -149,7 +149,9 @@
                             <select name="viatura_id" id="viatura_id" class="form-select @error('viatura_id') is-invalid @enderror">
                                 <option value="">Nenhuma</option>
                                 @foreach ($viaturasDisponiveis as $viatura)
-                                    <option value="{{ $viatura->id }}">{{ $viatura->placa }} — {{ $viatura->identificacao }}</option>
+                                    <option value="{{ $viatura->id }}">
+                                        {{ $viatura->placa }} - {{ $viatura->identificacao }}{{ $viatura->tipo ? " ({$viatura->tipo})" : '' }}{{ $viatura->modelo ? " - {$viatura->modelo}" : '' }}
+                                    </option>
                                 @endforeach
                             </select>
                             @error('viatura_id')
