@@ -16,6 +16,14 @@
         'Alta' => 'bg-warning',
         'Crítica' => 'bg-danger',
     ];
+
+    // Monta a URL de um cabeçalho ordenável, preservando os filtros atuais e voltando
+    // pra primeira página; clicar de novo na mesma coluna inverte a direção.
+    $ordenarUrl = function (string $coluna) use ($ordenar, $direcao) {
+        $novaDirecao = ($ordenar === $coluna && $direcao === 'asc') ? 'desc' : 'asc';
+
+        return request()->fullUrlWithQuery(['ordenar' => $coluna, 'direcao' => $novaDirecao, 'page' => null]);
+    };
 @endphp
 
 @section('content')
@@ -101,11 +109,19 @@
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>Prioridade</th>
-                        <th>Tipo</th>
-                        <th>Endereço</th>
-                        <th>Data/Hora</th>
-                        <th>Status</th>
+                        @foreach (['prioridade' => 'Prioridade', 'tipo' => 'Tipo', 'endereco' => 'Endereço', 'data_hora' => 'Data/Hora', 'status' => 'Status'] as $coluna => $rotulo)
+                            <th>
+                                <a data-href="{{ $ordenarUrl($coluna) }}" role="link" tabindex="0"
+                                   class="text-decoration-none text-dark d-inline-flex align-items-center gap-1">
+                                    {{ $rotulo }}
+                                    @if ($ordenar === $coluna)
+                                        <i class="bi bi-caret-{{ $direcao === 'asc' ? 'up' : 'down' }}-fill text-warning"></i>
+                                    @else
+                                        <i class="bi bi-arrow-down-up text-muted small" style="opacity: .35;"></i>
+                                    @endif
+                                </a>
+                            </th>
+                        @endforeach
                         <th class="text-end">Ações</th>
                     </tr>
                 </thead>

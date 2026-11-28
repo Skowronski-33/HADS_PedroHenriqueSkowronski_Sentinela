@@ -16,6 +16,8 @@ class OcorrenciaController extends Controller
 {
     public const STATUS_OPCOES = ['Aberta', 'Triada', 'Em Atendimento', 'Encerrada', 'Descartada'];
 
+    private const ORDENAR_OPCOES = ['prioridade', 'tipo', 'endereco', 'data_hora', 'status'];
+
     public function index(Request $request)
     {
         $busca = $request->query('busca');
@@ -24,6 +26,12 @@ class OcorrenciaController extends Controller
         $tipoOcorrenciaId = $request->query('tipo_ocorrencia_id');
         $dataInicio = $request->query('data_inicio');
         $dataFim = $request->query('data_fim');
+
+        $ordenar = $request->query('ordenar', 'data_hora');
+        if (! in_array($ordenar, self::ORDENAR_OPCOES, true)) {
+            $ordenar = 'data_hora';
+        }
+        $direcao = $request->query('direcao') === 'asc' ? 'asc' : 'desc';
 
         $ocorrencias = Ocorrencia::with(['tipoOcorrencia', 'prioridade'])
             ->when($busca, fn ($q) => $q->where(function ($q2) use ($busca) {
@@ -37,7 +45,14 @@ class OcorrenciaController extends Controller
             ->when($tipoOcorrenciaId, fn ($q) => $q->where('tipo_ocorrencia_id', $tipoOcorrenciaId))
             ->when($dataInicio, fn ($q) => $q->whereDate('data_hora', '>=', $dataInicio))
             ->when($dataFim, fn ($q) => $q->whereDate('data_hora', '<=', $dataFim))
-            ->orderByDesc('data_hora')
+            ->when($ordenar === 'tipo', fn ($q) => $q->orderBy(
+                TipoOcorrencia::select('nome')->whereColumn('id', 'ocorrencias.tipo_ocorrencia_id'),
+                $direcao
+            ))
+            ->when($ordenar === 'prioridade', fn ($q) => $q->orderBy('prioridade_id', $direcao))
+            ->when($ordenar === 'endereco', fn ($q) => $q->orderBy('endereco', $direcao))
+            ->when($ordenar === 'status', fn ($q) => $q->orderBy('status', $direcao))
+            ->when($ordenar === 'data_hora', fn ($q) => $q->orderBy('data_hora', $direcao))
             ->paginate(15)
             ->withQueryString();
 
@@ -51,6 +66,8 @@ class OcorrenciaController extends Controller
             'tipoOcorrenciaId' => $tipoOcorrenciaId,
             'dataInicio' => $dataInicio,
             'dataFim' => $dataFim,
+            'ordenar' => $ordenar,
+            'direcao' => $direcao,
             'statusOpcoes' => self::STATUS_OPCOES,
             'prioridades' => Prioridade::where('ativo', true)->orderBy('id')->get(),
             'tipos' => $tiposComContagem,
