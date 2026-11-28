@@ -13,7 +13,7 @@
                 @include('abrigos._form', ['abrigo' => $abrigo])
 
                 <button type="submit" class="btn btn-primary">Salvar</button>
-                <a href="{{ route('abrigos.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+                <a data-href="{{ route('abrigos.index') }}" class="btn btn-outline-secondary" role="link" tabindex="0">Cancelar</a>
             </form>
         </div>
     </div>

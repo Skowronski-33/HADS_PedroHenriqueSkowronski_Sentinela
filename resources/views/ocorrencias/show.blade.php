@@ -60,7 +60,7 @@
         </x-slot:title>
         <x-slot:subtitle><i class="bi bi-geo-alt"></i> {{ $ocorrencia->enderecoCompleto() }}</x-slot:subtitle>
         <x-slot:actions>
-            <a href="{{ route('ocorrencias.edit', $ocorrencia) }}" class="btn btn-outline-secondary">
+            <a data-href="{{ route('ocorrencias.edit', $ocorrencia) }}" class="btn btn-outline-secondary" role="link" tabindex="0">
                 <i class="bi bi-pencil"></i> Editar
             </a>
             @if ($podeTriar)
@@ -88,7 +88,7 @@
                     </button>
                 </form>
             @endif
-            <a href="{{ route('ocorrencias.index') }}" class="btn btn-outline-secondary">
+            <a data-href="{{ route('ocorrencias.index') }}" class="btn btn-outline-secondary" role="link" tabindex="0">
                 <i class="bi bi-arrow-left"></i> Voltar
             </a>
         </x-slot:actions>

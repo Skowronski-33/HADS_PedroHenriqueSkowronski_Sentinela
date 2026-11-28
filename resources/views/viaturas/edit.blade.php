@@ -81,7 +81,7 @@
                 </div>
 
                 <button type="submit" class="btn btn-primary btn-pill"><i class="bi bi-check-lg"></i> Salvar</button>
-                <a href="{{ route('viaturas.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+                <a data-href="{{ route('viaturas.index') }}" class="btn btn-outline-secondary" role="link" tabindex="0">Cancelar</a>
             </form>
         </div>
     </div>

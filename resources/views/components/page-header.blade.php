@@ -50,7 +50,7 @@
                     <i class="bi {{ $actionIcon }}"></i> {{ $actionText }}
                 </button>
             @elseif ($actionRoute)
-                <a href="{{ route($actionRoute, $actionParams) }}" class="btn btn-{{ $actionVariant }} btn-pill">
+                <a data-href="{{ route($actionRoute, $actionParams) }}" class="btn btn-{{ $actionVariant }} btn-pill" role="link" tabindex="0">
                     <i class="bi {{ $actionIcon }}"></i> {{ $actionText }}
                 </a>
             @endif

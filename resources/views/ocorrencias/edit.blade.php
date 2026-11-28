@@ -13,7 +13,7 @@
                 @include('ocorrencias._form', ['ocorrencia' => $ocorrencia])
 
                 <button type="submit" class="btn btn-primary">Salvar</button>
-                <a href="{{ route('ocorrencias.show', $ocorrencia) }}" class="btn btn-outline-secondary">Cancelar</a>
+                <a data-href="{{ route('ocorrencias.show', $ocorrencia) }}" class="btn btn-outline-secondary" role="link" tabindex="0">Cancelar</a>
             </form>
         </div>
     </div>

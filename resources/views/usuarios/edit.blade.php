@@ -13,7 +13,7 @@
                 @include('usuarios._form', ['roles' => $roles, 'user' => $user, 'perfilAtual' => $perfilAtual])
 
                 <button type="submit" class="btn btn-primary">Salvar</button>
-                <a href="{{ route('usuarios.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+                <a data-href="{{ route('usuarios.index') }}" class="btn btn-outline-secondary" role="link" tabindex="0">Cancelar</a>
             </form>
         </div>
     </div>

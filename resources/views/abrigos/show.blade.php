@@ -6,10 +6,10 @@
     <x-page-header icon="bi-house-door-fill" :title="$abrigo->nome">
         <x-slot:subtitle><i class="bi bi-geo-alt"></i> {{ $abrigo->enderecoCompleto() }}</x-slot:subtitle>
         <x-slot:actions>
-            <a href="{{ route('abrigos.edit', $abrigo) }}" class="btn btn-outline-secondary">
+            <a data-href="{{ route('abrigos.edit', $abrigo) }}" class="btn btn-outline-secondary" role="link" tabindex="0">
                 <i class="bi bi-pencil"></i> Editar
             </a>
-            <a href="{{ route('abrigos.index') }}" class="btn btn-outline-secondary">
+            <a data-href="{{ route('abrigos.index') }}" class="btn btn-outline-secondary" role="link" tabindex="0">
                 <i class="bi bi-arrow-left"></i> Voltar
             </a>
         </x-slot:actions>
@@ -467,7 +467,7 @@
                     </p>
                 </div>
             </div>
-            <a href="{{ route('abrigos.donativos.index', $abrigo) }}" class="btn btn-primary">
+            <a data-href="{{ route('abrigos.donativos.index', $abrigo) }}" class="btn btn-primary" role="link" tabindex="0">
                 <i class="bi bi-box-seam"></i> Gerenciar Donativos
             </a>
         </div>
