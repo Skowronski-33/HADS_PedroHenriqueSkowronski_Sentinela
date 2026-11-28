@@ -34,7 +34,7 @@ class VoluntarioController extends Controller
             if ($equipeEmServico) {
                 $voluntario->equipeAtual = $equipeEmServico;
                 $voluntario->atendimentoAtual = $equipeEmServico->atendimentos()
-                    ->whereIn('status', ['Em Deslocamento', 'No Local'])
+                    ->where('status', '!=', 'Concluído')
                     ->with('ocorrencia')
                     ->latest('data_hora_saida')
                     ->first();

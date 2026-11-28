@@ -80,7 +80,7 @@ class OcorrenciaSeeder extends Seeder
                     'equipe_id' => $equipeCharlie->id,
                     'viatura_id' => $viaturaResgate->id,
                     'data_hora_saida' => now()->subHours(4),
-                    'status' => 'No Local',
+                    'status' => 'Em Deslocamento',
                 ]);
             }
         }

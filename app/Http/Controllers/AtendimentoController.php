@@ -14,7 +14,10 @@ use Illuminate\Validation\Rule;
 
 class AtendimentoController extends Controller
 {
-    public const STATUS_OPCOES = ['Em Deslocamento', 'No Local', 'Concluído'];
+    // Só duas fases: a guarnição em campo normalmente não tem internet pra atualizar um
+    // status intermediário como "No Local" — o atendimento nasce "Em Deslocamento" e some
+    // operador marca "Concluído" quando volta a ter acesso ao sistema.
+    public const STATUS_OPCOES = ['Em Deslocamento', 'Concluído'];
 
     public function store(Request $request, Ocorrencia $ocorrencia)
     {
@@ -100,7 +103,9 @@ class AtendimentoController extends Controller
             'status' => ['required', Rule::in(self::STATUS_OPCOES)],
         ]);
 
-        DB::transaction(function () use ($data, $atendimento) {
+        $ocorrenciaEncerrada = false;
+
+        DB::transaction(function () use ($data, $ocorrencia, $atendimento, &$ocorrenciaEncerrada) {
             $updates = ['status' => $data['status']];
 
             if ($data['status'] === 'Concluído') {
@@ -123,6 +128,16 @@ class AtendimentoController extends Controller
                         $equipamento->update(['status' => 'Disponível']);
                     }
                 }
+
+                // Se não sobrou nenhum atendimento em aberto, o trabalho na ocorrência
+                // acabou — encerra automaticamente, sem depender de alguém lembrar de
+                // clicar em "Encerrar" separadamente.
+                $temAtendimentoAberto = $ocorrencia->atendimentos()->where('status', '!=', 'Concluído')->exists();
+
+                if (! $temAtendimentoAberto && $ocorrencia->status === 'Em Atendimento') {
+                    $ocorrencia->update(['status' => 'Encerrada']);
+                    $ocorrenciaEncerrada = true;
+                }
             }
         });
 
@@ -131,6 +146,16 @@ class AtendimentoController extends Controller
             "Status do atendimento da ocorrência #{$ocorrencia->id} alterado para \"{$data['status']}\".",
             $atendimento
         );
+
+        if ($ocorrenciaEncerrada) {
+            ActivityLog::registrar(
+                'ocorrencia.encerrada',
+                "Ocorrência #{$ocorrencia->id} encerrada automaticamente — último atendimento concluído.",
+                $ocorrencia
+            );
+
+            return back()->with('success', 'Status do atendimento atualizado. Sem mais atendimentos em aberto, a ocorrência foi encerrada.');
+        }
 
         return back()->with('success', 'Status do atendimento atualizado.');
     }

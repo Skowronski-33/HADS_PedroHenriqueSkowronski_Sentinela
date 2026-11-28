@@ -29,7 +29,7 @@ class ViaturaController extends Controller
         $viaturas->getCollection()->each(function (Viatura $viatura) {
             if ($viatura->status === 'Em Atendimento') {
                 $viatura->atendimentoAtual = $viatura->atendimentos()
-                    ->whereIn('status', ['Em Deslocamento', 'No Local'])
+                    ->where('status', '!=', 'Concluído')
                     ->with(['equipe', 'ocorrencia'])
                     ->latest('data_hora_saida')
                     ->first();

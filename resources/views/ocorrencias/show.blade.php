@@ -18,7 +18,6 @@
     ];
     $corStatusAtendimento = [
         'Em Deslocamento' => 'bg-warning',
-        'No Local' => 'bg-info',
         'Concluído' => 'bg-success',
     ];
     $podeDespachar = in_array($ocorrencia->status, ['Triada', 'Em Atendimento']) && $ocorrencia->prioridade_id;
@@ -291,15 +290,16 @@
                                 @if ($atendimento->status === 'Concluído')
                                     <x-status-badge :text="$atendimento->status" :color="$corStatusAtendimento[$atendimento->status] ?? 'bg-secondary'" />
                                 @else
-                                    <form method="POST" action="{{ route('ocorrencias.atendimentos.status', [$ocorrencia, $atendimento]) }}" class="d-inline">
-                                        @csrf
-                                        @method('PATCH')
-                                        <select name="status" class="form-select form-select-sm" style="width: 160px;" onchange="this.form.submit()">
-                                            @foreach ($atendimentoStatusOpcoes as $opcao)
-                                                <option value="{{ $opcao }}" {{ $atendimento->status === $opcao ? 'selected' : '' }}>{{ $opcao }}</option>
-                                            @endforeach
-                                        </select>
-                                    </form>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <x-status-badge :text="$atendimento->status" :color="$corStatusAtendimento[$atendimento->status] ?? 'bg-secondary'" />
+                                        <form method="POST" action="{{ route('ocorrencias.atendimentos.status', [$ocorrencia, $atendimento]) }}"
+                                              data-confirm="Marcar este atendimento como concluído?">
+                                            @csrf
+                                            @method('PATCH')
+                                            <input type="hidden" name="status" value="Concluído">
+                                            <button type="submit" class="btn btn-sm btn-outline-success">Concluir</button>
+                                        </form>
+                                    </div>
                                 @endif
                             </td>
                         </tr>

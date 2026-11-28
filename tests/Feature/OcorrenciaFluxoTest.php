@@ -100,6 +100,42 @@ class OcorrenciaFluxoTest extends TestCase
         $this->assertSame('Disponível', $viatura->refresh()->status);
     }
 
+    public function test_concluir_ultimo_atendimento_encerra_a_ocorrencia(): void
+    {
+        $atendente = $this->criarUsuarioComPerfil('Atendente de Ocorrências');
+        $gerente = $this->criarUsuarioComPerfil('Gerente Operacional');
+        $ocorrencia = $this->criarOcorrenciaAberta();
+
+        $this->actingAs($atendente)->patch(route('ocorrencias.triar', $ocorrencia), [
+            'tipo_ocorrencia_id' => $ocorrencia->tipo_ocorrencia_id,
+            'prioridade_id' => Prioridade::first()->id,
+        ]);
+
+        $equipe = Equipe::create([
+            'tipo_equipe_id' => TipoEquipe::first()->id,
+            'nome' => 'Equipe Alfa',
+            'status' => 'Disponível',
+        ]);
+
+        $this->actingAs($gerente)->post(route('ocorrencias.atendimentos.store', $ocorrencia), [
+            'equipe_id' => $equipe->id,
+        ]);
+
+        $ocorrencia->refresh();
+        $this->assertSame('Em Atendimento', $ocorrencia->status);
+
+        $atendimento = $ocorrencia->atendimentos()->first();
+
+        $this->actingAs($gerente)->patch(
+            route('ocorrencias.atendimentos.status', [$ocorrencia, $atendimento]),
+            ['status' => 'Concluído']
+        )->assertRedirect();
+
+        $this->assertSame('Encerrada', $ocorrencia->refresh()->status);
+        $this->assertSame('Concluído', $atendimento->refresh()->status);
+        $this->assertSame('Disponível', $equipe->refresh()->status);
+    }
+
     public function test_nao_e_possivel_descartar_ocorrencia_com_atendimento_despachado(): void
     {
         $atendente = $this->criarUsuarioComPerfil('Atendente de Ocorrências');

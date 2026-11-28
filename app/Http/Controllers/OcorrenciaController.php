@@ -108,7 +108,6 @@ class OcorrenciaController extends Controller
                 ->orderBy('nome')->get(),
             'viaturasDisponiveis' => Viatura::where('ativo', true)->where('status', 'Disponível')->orderBy('identificacao')->get(),
             'equipamentosDisponiveis' => Equipamento::where('ativo', true)->where('status', 'Disponível')->orderBy('nome')->get(),
-            'atendimentoStatusOpcoes' => AtendimentoController::STATUS_OPCOES,
             'tipos' => TipoOcorrencia::where('ativo', true)->orderBy('nome')->get(),
             'prioridades' => Prioridade::where('ativo', true)->orderBy('id')->get(),
         ]);
@@ -149,7 +148,7 @@ class OcorrenciaController extends Controller
 
         DB::transaction(function () use ($ocorrencia) {
             $atendimentosAbertos = $ocorrencia->atendimentos()
-                ->whereIn('status', ['Em Deslocamento', 'No Local'])
+                ->where('status', '!=', 'Concluído')
                 ->with(['equipe', 'viatura', 'equipamentos'])
                 ->get();
 
