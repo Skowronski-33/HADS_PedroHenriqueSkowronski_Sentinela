@@ -20,12 +20,16 @@
     <script src="{{ asset('vendor/flatpickr/dist/flatpickr.min.js') }}"></script>
     <script src="{{ asset('vendor/flatpickr/dist/l10n/pt.js') }}"></script>
 
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-sentinela">
+    <nav class="navbar navbar-expand-xl navbar-dark navbar-sentinela">
         <div class="container-fluid">
             <a class="navbar-brand" data-href="{{ route('dashboard') }}" role="link" tabindex="0">
                 <i class="bi bi-shield-fill-check"></i> Sentinela
             </a>
             @auth
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSentinela" aria-controls="navbarSentinela" aria-expanded="false" aria-label="Alternar navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSentinela">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" data-href="{{ route('dashboard') }}" role="link" tabindex="0">
@@ -87,10 +91,8 @@
                     @endhasanyrole
 
                 </ul>
-            @endauth
-            <div class="ms-auto">
-                @auth
-                    <span class="text-light me-3">
+                <div class="d-flex align-items-center flex-wrap-reverse flex-xl-nowrap">
+                    <span class="text-light text-nowrap me-3 my-2 my-xl-0">
                         <i class="bi bi-person-circle"></i>
                         {{ auth()->user()->name }}
                     </span>
@@ -98,8 +100,9 @@
                         @csrf
                         <button class="btn btn-sm btn-outline-light">Sair</button>
                     </form>
-                @endauth
-            </div>
+                </div>
+                </div>
+            @endauth
         </div>
     </nav>
 
