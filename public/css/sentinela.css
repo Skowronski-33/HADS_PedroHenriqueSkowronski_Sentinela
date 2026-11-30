@@ -537,6 +537,17 @@ body {
     transform: translateY(-2px);
 }
 
+/* Quando um card tem um dropdown aberto (menu "⋮" ou status do rodapé) e o
+   menu "vaza" visualmente pra fora do card (ex: grid de uma coluna só), ele
+   fica atrás do PRÓXIMO card — mesmo com z-index interno maior, porque cada
+   .equip-card-foot cria seu próprio contexto de empilhamento e, em caso de
+   empate de z-index entre cards irmãos, quem vem depois no DOM vence. Eleva
+   o card inteiro (não só o menu) acima dos irmãos enquanto ele tiver algum
+   dropdown aberto. */
+.equip-card:has(.dropdown-menu.show) {
+    z-index: 10;
+}
+
 .equip-card-top {
     display: flex;
     align-items: flex-start;
