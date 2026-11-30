@@ -97,7 +97,7 @@ Route::middleware('auth')->group(function () {
             ->name('tipos-equipamento.destroy');
 
         Route::resource('viaturas', ViaturaController::class)
-            ->except(['show', 'create', 'destroy']);
+            ->except(['show', 'create']);
         Route::patch('viaturas/{viatura}/status', [ViaturaController::class, 'status'])
             ->name('viaturas.status');
         Route::patch('viaturas/{viatura}/toggle-ativo', [ViaturaController::class, 'toggleAtivo'])

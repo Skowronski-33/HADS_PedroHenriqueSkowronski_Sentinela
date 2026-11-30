@@ -128,4 +128,19 @@ class ViaturaController extends Controller
 
         return back()->with('success', $mensagem);
     }
+
+    public function destroy(Viatura $viatura)
+    {
+        $emUso = $viatura->atendimentos()->count();
+
+        if ($emUso > 0) {
+            return redirect()->route('viaturas.index')
+                ->with('error', "Não é possível excluir \"{$viatura->identificacao}\": ela está vinculada a {$emUso} atendimento(s).");
+        }
+
+        $identificacao = $viatura->identificacao;
+        $viatura->delete();
+
+        return redirect()->route('viaturas.index')->with('success', "Viatura \"{$identificacao}\" excluída com sucesso.");
+    }
 }

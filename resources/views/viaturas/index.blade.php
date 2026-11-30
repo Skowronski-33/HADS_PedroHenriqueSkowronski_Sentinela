@@ -71,6 +71,16 @@
                                     @endif
                                 </form>
                             </li>
+                            <li>
+                                <form method="POST" action="{{ route('viaturas.destroy', $viatura) }}"
+                                      data-confirm="Excluir a viatura '{{ $viatura->identificacao }}'? Essa ação não pode ser desfeita.">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="bi bi-trash me-2"></i> Excluir
+                                    </button>
+                                </form>
+                            </li>
                         </x-slot:actions>
 
                         <div class="equip-card-meta">
