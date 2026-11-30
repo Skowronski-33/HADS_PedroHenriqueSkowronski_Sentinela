@@ -38,6 +38,22 @@ class DonativoSeeder extends Seeder
                 ['tipo' => 'Kit de Limpeza', 'descricao' => 'Álcool, sabão e desinfetante', 'unidade_medida' => 'Conjuntos', 'estoque' => 20],
                 ['tipo' => 'Leite em Pó', 'descricao' => 'Lata 400g', 'unidade_medida' => 'Unidades', 'estoque' => 35],
             ],
+            'Clube Recreativo 1º de Maio' => [
+                ['tipo' => 'Água Mineral', 'descricao' => 'Garrafas de 500ml', 'unidade_medida' => 'Unidades', 'estoque' => 500],
+                ['tipo' => 'Cesta Básica', 'descricao' => null, 'unidade_medida' => 'Cestas Básicas', 'estoque' => 70],
+                ['tipo' => 'Cobertor', 'descricao' => 'Cobertor casal', 'unidade_medida' => 'Unidades', 'estoque' => 55],
+                ['tipo' => 'Produtos de Higiene', 'descricao' => 'Kits individuais', 'unidade_medida' => 'Conjuntos', 'estoque' => 80],
+            ],
+            'Igreja Luterana Bom Pastor' => [
+                ['tipo' => 'Água Mineral', 'descricao' => 'Garrafas de 1,5L', 'unidade_medida' => 'Unidades', 'estoque' => 150],
+                ['tipo' => 'Arroz', 'descricao' => 'Pacote 5kg', 'unidade_medida' => 'Quilogramas (kg)', 'estoque' => 30],
+                ['tipo' => 'Cobertor', 'descricao' => null, 'unidade_medida' => 'Unidades', 'estoque' => 20],
+            ],
+            'Associação dos Moradores Nova Esperança' => [
+                ['tipo' => 'Água Mineral', 'descricao' => 'Garrafas de 500ml', 'unidade_medida' => 'Unidades', 'estoque' => 90],
+                ['tipo' => 'Cesta Básica', 'descricao' => null, 'unidade_medida' => 'Cestas Básicas', 'estoque' => 15],
+                ['tipo' => 'Fraldas Infantis', 'descricao' => 'Tamanho P', 'unidade_medida' => 'Pacotes', 'estoque' => 12],
+            ],
         ];
 
         foreach ($itensPorAbrigo as $nomeAbrigo => $itens) {

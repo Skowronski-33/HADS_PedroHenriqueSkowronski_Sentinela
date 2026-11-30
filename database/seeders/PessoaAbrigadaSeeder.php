@@ -27,6 +27,9 @@ class PessoaAbrigadaSeeder extends Seeder
             'Escola Municipal São José' => 9,
             'Ginásio Municipal de Esportes' => 60, // bate a capacidade (60), reforça o status "Lotado"
             'Salão Paroquial Santo Antônio' => 7,
+            'Clube Recreativo 1º de Maio' => 22,
+            'Igreja Luterana Bom Pastor' => 11,
+            'Associação dos Moradores Nova Esperança' => 20, // bate a capacidade (20), reforça o status "Lotado"
         ];
 
         // Famílias com nomes fixos, para o cenário ficar previsível ao testar manualmente.
@@ -48,6 +51,24 @@ class PessoaAbrigadaSeeder extends Seeder
             'Salão Paroquial Santo Antônio' => [
                 ['responsavel' => ['nome' => 'Roberto Lima', 'idade' => 50, 'contato' => '(54) 99333-0001'],
                     'dependentes' => [['nome' => 'Henrique Lima', 'idade' => 12], ['nome' => 'Isabela Lima', 'idade' => 8]]],
+            ],
+            'Clube Recreativo 1º de Maio' => [
+                ['responsavel' => ['nome' => 'Patrícia Lemos', 'idade' => 41, 'contato' => '(54) 99466-0001'],
+                    'dependentes' => [['nome' => 'Gustavo Lemos', 'idade' => 14], ['nome' => 'Rafaela Lemos', 'idade' => 10]]],
+                ['responsavel' => ['nome' => 'Jorge Antunes', 'idade' => 68, 'contato' => '(54) 99466-0002', 'necessita_prioridade' => true],
+                    'dependentes' => []],
+            ],
+            'Igreja Luterana Bom Pastor' => [
+                ['responsavel' => ['nome' => 'Rogério Fagundes', 'idade' => 55, 'contato' => '(54) 99377-0001'],
+                    'dependentes' => [['nome' => 'Letícia Fagundes', 'idade' => 19]]],
+                ['responsavel' => ['nome' => 'Dalva Siqueira', 'idade' => 77, 'contato' => '(54) 99377-0002', 'necessita_prioridade' => true, 'observacoes' => 'Usa cadeira de rodas.'],
+                    'dependentes' => []],
+            ],
+            'Associação dos Moradores Nova Esperança' => [
+                ['responsavel' => ['nome' => 'Vanessa Teixeira', 'idade' => 34, 'contato' => '(54) 99288-0001', 'necessita_prioridade' => true, 'observacoes' => 'Gestante, 8 meses.'],
+                    'dependentes' => [['nome' => 'Miguel Teixeira', 'idade' => 2]]],
+                ['responsavel' => ['nome' => 'Sérgio Bittencourt', 'idade' => 60, 'contato' => '(54) 99288-0002'],
+                    'dependentes' => [['nome' => 'Bianca Bittencourt', 'idade' => 15], ['nome' => 'Caio Bittencourt', 'idade' => 11]]],
             ],
         ];
 

@@ -19,6 +19,14 @@ class EquipamentoSeeder extends Seeder
             ['nome' => 'Kit de Primeiros Socorros #1', 'tipo' => 'Primeiros Socorros', 'patrimonio' => 'PAT-0006', 'localizacao' => 'Abrigo Municipal', 'status' => 'Disponível'],
             ['nome' => 'Kit de Primeiros Socorros #2', 'tipo' => 'Primeiros Socorros', 'patrimonio' => 'PAT-0007', 'localizacao' => 'Base Operacional', 'status' => 'Indisponível'],
             ['nome' => 'Colete Salva-Vidas (par)', 'tipo' => 'Equipamento de Resgate', 'patrimonio' => 'PAT-0008', 'localizacao' => 'Depósito Central', 'status' => 'Disponível'],
+            ['nome' => 'Motobomba Submersível', 'tipo' => 'Equipamento de Resgate', 'patrimonio' => 'PAT-0009', 'localizacao' => 'Depósito Central', 'status' => 'Disponível'],
+            ['nome' => 'Escada Extensível 6m', 'tipo' => 'Equipamento de Resgate', 'patrimonio' => 'PAT-0010', 'localizacao' => 'Base Operacional', 'status' => 'Disponível'],
+            ['nome' => 'Prancha de Resgate Aquático', 'tipo' => 'Equipamento de Resgate', 'patrimonio' => 'PAT-0011', 'localizacao' => 'Depósito Central', 'status' => 'Em Uso'],
+            ['nome' => 'Rádio HT Motorola #3', 'tipo' => 'Equipamento de Comunicação', 'patrimonio' => 'PAT-0012', 'localizacao' => 'Base Operacional', 'status' => 'Disponível'],
+            ['nome' => 'Repetidora Portátil', 'tipo' => 'Equipamento de Comunicação', 'patrimonio' => 'PAT-0013', 'localizacao' => 'Base Operacional', 'status' => 'Em Manutenção'],
+            ['nome' => 'Gerador Honda EG2500', 'tipo' => 'Gerador', 'patrimonio' => 'PAT-0014', 'localizacao' => 'Depósito Central', 'status' => 'Disponível'],
+            ['nome' => 'Kit de Primeiros Socorros #3', 'tipo' => 'Primeiros Socorros', 'patrimonio' => 'PAT-0015', 'localizacao' => 'Abrigo Municipal', 'status' => 'Disponível'],
+            ['nome' => 'Bote Inflável Zodiac #2', 'tipo' => 'Embarcação', 'patrimonio' => 'PAT-0016', 'localizacao' => 'Depósito Central', 'status' => 'Disponível'],
         ] as $equipamento) {
             $tipo = TipoEquipamento::where('nome', $equipamento['tipo'])->first();
 

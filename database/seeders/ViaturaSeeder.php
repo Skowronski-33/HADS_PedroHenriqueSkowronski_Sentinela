@@ -16,6 +16,10 @@ class ViaturaSeeder extends Seeder
             ['placa' => 'ABC4D56', 'identificacao' => 'Viatura 04', 'tipo' => 'Caminhão-Pipa', 'modelo' => 'Volkswagen Constellation', 'status' => 'Em Manutenção'],
             ['placa' => 'ABC5D67', 'identificacao' => 'Viatura 05', 'tipo' => 'Apoio 4x4', 'modelo' => 'Ford Ranger', 'status' => 'Disponível'],
             ['placa' => 'ABC6D78', 'identificacao' => 'Viatura 06', 'tipo' => 'Transporte', 'modelo' => 'Mercedes-Benz Sprinter', 'status' => 'Disponível'],
+            ['placa' => 'ABC7D89', 'identificacao' => 'Viatura 07', 'tipo' => 'Resgate', 'modelo' => 'Ford F-4000', 'status' => 'Em Atendimento'],
+            ['placa' => 'ABC8D90', 'identificacao' => 'Viatura 08', 'tipo' => 'Ambulância', 'modelo' => 'Renault Master', 'status' => 'Em Atendimento'],
+            ['placa' => 'ABC9D01', 'identificacao' => 'Viatura 09', 'tipo' => 'Comando', 'modelo' => 'Chevrolet S10', 'status' => 'Em Atendimento'],
+            ['placa' => 'ABC0D12', 'identificacao' => 'Viatura 10', 'tipo' => 'Apoio 4x4', 'modelo' => 'Toyota Hilux', 'status' => 'Disponível'],
         ] as $viatura) {
             Viatura::firstOrCreate(
                 ['placa' => $viatura['placa']],

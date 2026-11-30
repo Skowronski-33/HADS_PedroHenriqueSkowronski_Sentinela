@@ -40,6 +40,24 @@ class AbrigoSeeder extends Seeder
                 'capacidade' => 25, 'responsavel' => 'Carlos Eduardo', 'telefone_responsavel' => '(54) 99555-1122',
                 'status' => 'Inativo',
             ],
+            [
+                'nome' => 'Clube Recreativo 1º de Maio',
+                'endereco' => 'Rua Júlio de Castilhos', 'numero' => '500', 'bairro' => 'Santa Catarina', 'cidade' => 'Carazinho',
+                'capacidade' => 100, 'responsavel' => 'Patrícia Lemos', 'telefone_responsavel' => '(54) 99466-3344',
+                'status' => 'Ativo',
+            ],
+            [
+                'nome' => 'Igreja Luterana Bom Pastor',
+                'endereco' => 'Rua Uruguai', 'numero' => '77', 'bairro' => 'Progresso', 'cidade' => 'Carazinho',
+                'capacidade' => 35, 'responsavel' => 'Rogério Fagundes', 'telefone_responsavel' => '(54) 99377-5566',
+                'status' => 'Ativo',
+            ],
+            [
+                'nome' => 'Associação dos Moradores Nova Esperança',
+                'endereco' => 'Rua das Hortênsias', 'numero' => '18', 'bairro' => 'Nova Esperança', 'cidade' => 'Carazinho',
+                'capacidade' => 20, 'responsavel' => 'Vanessa Teixeira', 'telefone_responsavel' => '(54) 99288-7788',
+                'status' => 'Lotado',
+            ],
         ] as $abrigo) {
             Abrigo::firstOrCreate(
                 ['nome' => $abrigo['nome']],

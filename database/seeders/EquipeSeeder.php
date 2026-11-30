@@ -16,6 +16,9 @@ class EquipeSeeder extends Seeder
             ['nome' => 'Bravo', 'tipo' => 'Resgate Aquático', 'status' => 'Disponível', 'membros' => ['Camila Rodrigues Souza', 'Bruno Costa Lima']],
             ['nome' => 'Charlie', 'tipo' => 'Defesa Civil', 'status' => 'Em Serviço', 'membros' => ['Diego Martins Oliveira', 'Eduarda Santos Pereira']],
             ['nome' => 'Delta', 'tipo' => 'Apoio Logístico', 'status' => 'Disponível', 'membros' => ['Felipe Almeida Barros', 'Gabriela Nunes Teixeira']],
+            ['nome' => 'Echo', 'tipo' => 'Bombeiros', 'status' => 'Em Serviço', 'membros' => ['Isabela Monteiro Rocha', 'Rafael Souza Cardoso']],
+            ['nome' => 'Foxtrot', 'tipo' => 'Resgate Aquático', 'status' => 'Em Serviço', 'membros' => ['João Victor Carvalho', 'Natália Cristina Borges']],
+            ['nome' => 'Golf', 'tipo' => 'Apoio Logístico', 'status' => 'Em Serviço', 'membros' => ['Otávio Fernandes Rezende', 'Patrícia Helena Gonçalves']],
         ] as $dados) {
             $tipo = TipoEquipe::where('nome', $dados['tipo'])->first();
 
