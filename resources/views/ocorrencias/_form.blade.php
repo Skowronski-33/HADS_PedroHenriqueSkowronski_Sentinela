@@ -86,9 +86,10 @@
 
 <div class="mb-3">
     <label for="data_hora" class="form-label">Data/hora do registro</label>
-    <input type="datetime-local" name="data_hora" id="data_hora"
-           class="form-control @error('data_hora') is-invalid @enderror"
-           value="{{ old('data_hora', isset($ocorrencia) && $ocorrencia ? $ocorrencia->data_hora->format('Y-m-d\TH:i') : now()->format('Y-m-d\TH:i')) }}"
+    <input type="text" name="data_hora" id="data_hora"
+           class="form-control flatpickr-datetime @error('data_hora') is-invalid @enderror"
+           value="{{ old('data_hora', isset($ocorrencia) && $ocorrencia ? $ocorrencia->data_hora->format('Y-m-d H:i') : now()->format('Y-m-d H:i')) }}"
+           autocomplete="off"
            {{ $isEdit ? 'required' : '' }}>
     @error('data_hora')
         <div class="invalid-feedback">{{ $message }}</div>

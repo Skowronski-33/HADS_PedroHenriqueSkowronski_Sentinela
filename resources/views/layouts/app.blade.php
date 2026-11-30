@@ -7,6 +7,7 @@
     <title>@yield('title', 'Sentinela') - Sentinela</title>
     <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/bootstrap-icons/font/bootstrap-icons.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('vendor/flatpickr/dist/flatpickr.min.css') }}" rel="stylesheet">
     <link href="{{ asset('css/sentinela.css') }}" rel="stylesheet">
 </head>
 <body>
@@ -16,6 +17,8 @@
          ficasse no fim do body, como é comum, esses scripts de página rodariam antes dele
          carregar e "bootstrap" ainda não existiria. --}}
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('vendor/flatpickr/dist/flatpickr.min.js') }}"></script>
+    <script src="{{ asset('vendor/flatpickr/dist/l10n/pt.js') }}"></script>
 
     <nav class="navbar navbar-expand-lg navbar-dark navbar-sentinela">
         <div class="container-fluid">
@@ -193,6 +196,18 @@
             };
             el.addEventListener('input', resize);
             resize();
+        });
+
+        document.querySelectorAll('input.flatpickr-datetime').forEach((el) => {
+            flatpickr(el, {
+                locale: 'pt',
+                enableTime: true,
+                time_24hr: true,
+                dateFormat: 'Y-m-d H:i',
+                altInput: true,
+                altFormat: 'd/m/Y H:i',
+                disableMobile: true,
+            });
         });
 
         document.querySelectorAll('input.mask-telefone').forEach((el) => {
